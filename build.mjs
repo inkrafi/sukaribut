@@ -10,5 +10,6 @@ html = html.replace(/<link[^>]+ui\.css[^>]*>/, () => `<style>${css}</style>`).re
 if (process.argv[2] === 'portal') { // versi untuk portal game: ditambah SDK CrazyGames (jalankan: node build.mjs portal)
   fs.mkdirSync('dist/portal', { recursive: true }); fs.writeFileSync('dist/portal/index.html', html.replace('</title>', '</title>\n<script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>')); console.log('dist/portal/index.html'); process.exit();
 }
+fs.mkdirSync('dist', { recursive: true });
 fs.writeFileSync('dist/sukaribut.html', html);
 console.log('dist/sukaribut.html', (html.length / 1024).toFixed(0) + ' KB');
